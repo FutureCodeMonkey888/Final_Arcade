@@ -1,0 +1,70 @@
+import random
+from scores import save_score
+
+def decide_winner(player_one, player_two):
+    """This function returns the winning player in rock paper scissors"""
+    # converts both players' choices to lowercase to make the comparison case-insensitive
+    # if an input is invalid, it returns an error message
+    player_one = player_one.lower()
+    player_two = player_two.lower()
+    if player_one not in ['paper','scissors','rock'] or player_two not in ['paper','scissors','rock']:
+        return 'please enter rock, paper or scissors'
+    elif player_one == player_two:
+        return 'draw game'
+    elif player_one == 'scissors' and player_two == 'rock':
+        return player_two
+    elif player_one == 'rock' and player_two == 'paper':
+        return player_two
+    elif player_one == 'paper' and player_two == 'scissors':
+        return player_two
+    else:
+        return player_one
+
+
+
+def play_rps():
+    """Read both players' choices and display the result."""
+    p1name = (input("Player 1 name: "),0)
+    p2name = (input("Player 2 name"),0)
+    print("Enter your input, first to three wins, wins!")
+    player_one = input("Player 1 choice: ")
+    player_two = input("Player 2 choice: ")
+    result = decide_winner(player_one, player_two)
+    if result == player_one:
+        pump_score(p1name,1)
+        p1name[1] += 1
+    elif result == player_two:
+        pump_score(p2name,1)
+        p2name[1] += 1
+    if p1name[1] > 3:
+        print(f"The winner is {p1name[0]}!")
+    elif p2name[1] > 3:
+        print(f"The winner is the {p1name[0]}!")
+    else:
+        print(f"Result: {result}, Another round {p1name[0]}! , {p2name[0]}")
+
+def play_rps_CPU():
+    """Read player 1's choice and generate a random choice for player 2 (CPU)."""
+    p1name = (input("Player 1 name: "),0)
+    p2name = ("CPU",0)
+    print("Enter your input, first to three wins, wins!")
+    player_one = input("Player 1 choice: ")
+    player_two = random.choice(['rock', 'paper', 'scissors'])
+    print(f"CPU choice: {player_two}")
+    result = decide_winner(player_one, player_two)
+    if result == player_one:
+        pump_score(p1name,1)
+        p1name[1] += 1
+    elif result == player_two:
+        p2name[1] += 1
+    if p1name[1] > 3:
+        print(f"The winner is {p1name[0]}!")
+    elif p2name[1] > 3:
+        print(f"The winner is the {p1name[0]}!")
+    else:
+        print(f"Result: {result}, Another round {p1name[0]}!")
+
+def pump_score(player, points):
+    """this function is used to increment the score of the player who wins"""
+    save_score("rock_paper_scissors", player, points)
+
