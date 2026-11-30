@@ -24,4 +24,25 @@ def save_score(game, player, points=1):
         player_record["score"] += points
 
     with SCORES_FILE.open("w", encoding="utf-8") as file:
-        json.dump(scores, file, indent=2) #writes to file
+        json.dump(scores, file, indent=2)
+
+
+def display_score(game, player):
+    """display a player's cumulative score for a game."""
+    try:
+        with SCORES_FILE.open("r", encoding="utf-8") as file:
+            scores = json.load(file)
+    except FileNotFoundError:
+        scores = {}
+
+    player_record = next(
+        (
+            record
+            for record in scores.get(game, [])
+            if record["player"] == player
+        ),
+        None,
+    )
+    total = player_record["score"] if player_record else 0
+    game_name = game.replace("_", " ")
+    print(f"{player}, your total score in {game_name}: {total} points.")

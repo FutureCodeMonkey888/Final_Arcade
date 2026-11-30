@@ -1,6 +1,6 @@
 import random
 import getpass
-from scores import save_score
+from scores import display_score, save_score
 
 CHOICES = ("paper", "scissors", "rock")
 
@@ -52,6 +52,10 @@ def play_rps():
             print("================================================================")
             print(f"Result: {result} wins, Another round {p1name[0]}! , {p2name[0]}")
 
+    display_score("rock_paper_scissors", p1name[0])
+    display_score("rock_paper_scissors", p2name[0])
+
+
 def play_rps_CPU():
     """run a match against the cpu, avoiding consecutive repeated choices."""
     p1name = [input("Player 1 name: ").strip(), 0]
@@ -84,6 +88,9 @@ def play_rps_CPU():
         else:
             print("================================================================")
             print(f"Result: {result} wins, Another round {p1name[0]}! , {p2name[0]}")
+
+    display_score("rock_paper_scissors", p1name[0])
+
 
 def RPS():
     """show the menu and start the selected rock-paper-scissors match."""

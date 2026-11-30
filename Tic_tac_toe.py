@@ -1,5 +1,5 @@
 import random
-from scores import save_score
+from scores import display_score, save_score
 
 BOARD_SIZE = 3
 EMPTY_CELL = "□"
@@ -86,6 +86,7 @@ def play_ttt():
             print_grid(board)  # show the winning board
             print(f"Congratulations {player_name}, you win!")
             save_score("tic_tac_toe", player_name, 2)
+            display_score("tic_tac_toe", player_name)
             return
 
         if moves_made == BOARD_SIZE * BOARD_SIZE:
@@ -107,8 +108,10 @@ def play_ttt():
             print_grid(board)
             print("The CPU wins!")
             save_score("tic_tac_toe", player_name, 0)
+            display_score("tic_tac_toe", player_name)
             return
 
     print_grid(board)
     print("It's a draw!")
     save_score("tic_tac_toe", player_name, 1)
+    display_score("tic_tac_toe", player_name)

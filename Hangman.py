@@ -1,7 +1,7 @@
 import ast
 from pathlib import Path
 import random
-from scores import save_score
+from scores import display_score, save_score
 
 ART_FILE = Path(__file__).with_name("hangedman.txt")
 WORDS_FILE = Path(__file__).with_name("hangman_words.txt")
@@ -70,4 +70,5 @@ def hangman_game():
 
     remaining_guesses = MAX_GUESSES - wrong_guesses
     save_score("hangman", p1name, remaining_guesses)
+    display_score("hangman", p1name)
 
