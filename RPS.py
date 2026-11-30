@@ -1,5 +1,6 @@
 import random
 from scores import save_score
+import Main_Arcade
 
 def decide_winner(player_one, player_two):
     """This function returns the winning player in rock paper scissors"""
@@ -20,12 +21,10 @@ def decide_winner(player_one, player_two):
     else:
         return player_one
 
-
-
 def play_rps():
     """Read both players' choices and display the result."""
-    p1name = (input("Player 1 name: "),0)
-    p2name = (input("Player 2 name"),0)
+    p1name = (input("Player 1 name: ").strip(),0)
+    p2name = (input("Player 2 name: ").strip(),0)
     print("Enter your input, first to three wins, wins!")
     player_one = input("Player 1 choice: ")
     player_two = input("Player 2 choice: ")
@@ -45,7 +44,7 @@ def play_rps():
 
 def play_rps_CPU():
     """Read player 1's choice and generate a random choice for player 2 (CPU)."""
-    p1name = (input("Player 1 name: "),0)
+    p1name = (input("Player 1 name: ").strip(),0)
     p2name = ("CPU",0)
     print("Enter your input, first to three wins, wins!")
     player_one = input("Player 1 choice: ")
@@ -68,3 +67,20 @@ def pump_score(player, points):
     """this function is used to increment the score of the player who wins"""
     save_score("rock_paper_scissors", player, points)
 
+def RPS():
+    while True:
+        print("Welcome to Rock Paper Scissors!")
+        print("1. Play against another player")
+        print("2. Play against the CPU")
+        print("3. return to the main arcade menu")
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+            play_rps()
+        elif choice == "2":
+            play_rps_CPU()
+        elif choice == "3":
+            print("Returning to the main arcade menu!")
+            Main_Arcade.arcade()
+        else:
+            print("Invalid choice. Please try again.")

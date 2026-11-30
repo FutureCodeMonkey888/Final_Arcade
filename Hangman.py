@@ -1,6 +1,8 @@
 import ast
 from pathlib import Path
 import random
+import Main_Arcade
+from scores import save_score
 
 ART_FILE = Path(__file__).with_name("hangedman.txt")
 WORDS_FILE = Path(__file__).with_name("hangman_words.txt")
@@ -9,7 +11,7 @@ WORDS_FILE = Path(__file__).with_name("hangman_words.txt")
 def load_hanged_man():
     """Return the hangman drawings as a list, ordered from 0 to 6 guesses."""
     text = ART_FILE.read_text(encoding="utf-8")
-    return [stage.strip("\n") for stage in text.split("===STAGE===")]
+    return [stage.strip("\n") for stage in text.split("===TIMMY===")]
 
 
 def load_words():
@@ -17,24 +19,24 @@ def load_words():
     text = WORDS_FILE.read_text(encoding="utf-8")
     words = ast.literal_eval(text) #need to add this after bugfixing, without it n/ also known as newline characters appear in our code causing bugs
     if not isinstance(words, list):
-        raise ValueError("hangman words failed to load")
+        raise ValueError("hangman words failed to load") #checks if the word is in the list then proceeds
     return words
 
 def hangman_setup():
     """Prepare a random word and the player's game state."""
     words = load_words()
     word = random.choice(words).lower()
-    jimmy = load_hanged_man()
+    timmy = load_hanged_man()
     p1name = input("Enter your name: ").strip()
     dashes = ["_" for _ in word]
-    return p1name, word, jimmy, dashes
+    return p1name, word, timmy, dashes
 
 
 def hangman_game():
     """Play a game of Hangman."""
-    p1name, word, jimmy, dashes = hangman_setup()
-    print(f"Hello {p1name}, I'm Jimmy the hanged man. You have 6 guesses.")
-    print(jimmy[0])
+    p1name, word, timmy, dashes = hangman_setup() # get values from previous function
+    print(f"Hello {p1name}, I'm timmy the hanged man. You have 6 guesses.")
+    print(timmy[0])
     wrong_guesses = 0
     guessed_letters = set() #set to get guesses unique 
 
@@ -49,16 +51,20 @@ def hangman_game():
             for index, letter in enumerate(word):
                 if letter == guess:
                     dashes[index] = guess
+            save_score("hangman", p1name, 6 - wrong_guesses) #score is based on how many guesses are left
             print(f"Good guess! {guess} is in the word.")
         else:
             wrong_guesses += 1
             print(f"Sorry, {guess} is not in the word.")
-            print(jimmy[wrong_guesses])
+            print(timmy[wrong_guesses])
 
     print(" ".join(dashes))
 
     if "_" not in dashes:
         
-        print(f"You saved jimmy, {p1name}! The word was {word}.")
+        print(f"You saved timmy, {p1name}! The word was {word}.")
     else:
-        print(f"R.I.P jimmy, {p1name}. The word was {word}.")
+        print(f"R.I.P timmy, {p1name}. The word was {word}.")
+
+    
+

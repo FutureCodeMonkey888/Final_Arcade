@@ -1,7 +1,6 @@
 import random
 from scores import save_score
-
-TTT_grid = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+import Main_Arcade
 
 def print_grid():
     """Print the current Tic-Tac-Toe board."""
@@ -15,25 +14,25 @@ def check_winner(symbol):
             return True
 
     for column in range(3):
-        if all(TTT_grid[row][column] == symbol for row in range(3)):
+        if all(TTT_grid[row][column] == symbol for row in range(3)): #checks for wins in the columns and rows 
             return True
 
-    if all(TTT_grid[index][index] == symbol for index in range(3)):
-        return True
+        if all(TTT_grid[index][index] == symbol for index in range(3)): # checks for wins in the diagonal 
+            return True
 
-    if all(TTT_grid[index][2 - index] == symbol for index in range(3)):
-        return True
+        if all(TTT_grid[index][2 - index] == symbol for index in range(3)): # checks for wins in the other diagonal
+            return True
 
-    return False
+    return False # remains false if no winline is found
 
 
 def play_ttt():
     """Play one Tic-Tac-Toe session against a random-moving CPU."""
-    global TTT_grid
-    TTT_grid = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+
+    TTT_grid = [[0, 0, 0], [0, 0, 0], [0, 0, 0]] #3x3 grid used to represent the TTT board 
 
     player_name = input("Player name: ").strip()
-    print(f"Hello {player_name}! You are X, and the CPU is O.")
+    print(f"Hello {player_name}! You are X's, and the CPU is O's.")
 
     moves_made = 0
 
@@ -42,27 +41,27 @@ def play_ttt():
 
         while True:
             try:
-                row = int(input("Enter the row (0-2): "))
-                column = int(input("Enter the column (0-2): "))
+                row = int(input("Enter the row (1-3): ")) # bumped up the index by 1 to make rows and columns make sense for players
+                column = int(input("Enter the column (1-3): "))
             except ValueError:
-                print("Please enter numbers from 0 to 2.")
+                print("Please enter numbers from 1 to 3.") # check for input validaty
                 continue
 
-            if not (0 <= row <= 2 and 0 <= column <= 2):
-                print("Row and column must be between 0 and 2.")
+            if not (1 <= row <= 3 and 1 <= column <= 3):
+                print("Row and column must be between 1 and 3.") # check if in range
                 continue
 
-            if TTT_grid[row][column] != 0:
-                print("That spot is already taken. Try again.")
+            if TTT_grid[row - 1][column - 1] != 0:
+                print("That spot is already taken. Try again.") # check if cell is taken
                 continue
 
-            break
+            break # proceed to next step
 
-        TTT_grid[row][column] = "X"
-        moves_made += 1
+        TTT_grid[row - 1][column - 1] = "X" # place the 'x'
+        moves_made += 1 # increment move counter
 
         if check_winner("X"):
-            print_grid()
+            print_grid() # show the winning board
             print(f"Congratulations {player_name}, you win!")
             save_score("tic_tac_toe", player_name, 2)
             return
@@ -77,7 +76,7 @@ def play_ttt():
             if TTT_grid[cpu_row][cpu_column] == 0
         ]
         cpu_row, cpu_column = random.choice(empty_squares)
-        TTT_grid[cpu_row][cpu_column] = "O"
+        TTT_grid[cpu_row - 1][cpu_column - 1    ] = "O"
         moves_made += 1
         print(f"CPU chose row {cpu_row}, column {cpu_column}.")
 
