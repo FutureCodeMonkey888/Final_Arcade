@@ -24,4 +24,4 @@ def save_score(game, player, points=1):
         player_record["score"] += points
 
     with SCORES_FILE.open("w", encoding="utf-8") as file:
-        json.dump(scores, file, indent=2)
+        json.dump(scores, file, indent=2) #writes to file
