@@ -2,6 +2,8 @@ import random
 from scores import save_score
 import Main_Arcade
 
+TTT_grid = [[0, 0, 0], [0, 0, 0], [0, 0, 0]] #3x3 grid used to represent the TTT board 
+
 def print_grid():
     """Print the current Tic-Tac-Toe board."""
     for row in TTT_grid:
@@ -29,7 +31,8 @@ def check_winner(symbol):
 def play_ttt():
     """Play one Tic-Tac-Toe session against a random-moving CPU."""
 
-    TTT_grid = [[0, 0, 0], [0, 0, 0], [0, 0, 0]] #3x3 grid used to represent the TTT board 
+    global TTT_grid
+    TTT_grid = [["□", "□", "□"], ["□", "□", "□"], ["□", "□", "□"]] #3x3 grid used to represent the TTT board
 
     player_name = input("Player name: ").strip()
     print(f"Hello {player_name}! You are X's, and the CPU is O's.")
@@ -51,7 +54,7 @@ def play_ttt():
                 print("Row and column must be between 1 and 3.") # check if in range
                 continue
 
-            if TTT_grid[row - 1][column - 1] != 0:
+            if TTT_grid[row - 1][column - 1] != "□":
                 print("That spot is already taken. Try again.") # check if cell is taken
                 continue
 
@@ -61,6 +64,7 @@ def play_ttt():
         moves_made += 1 # increment move counter
 
         if check_winner("X"):
+            print("================================================================")
             print_grid() # show the winning board
             print(f"Congratulations {player_name}, you win!")
             save_score("tic_tac_toe", player_name, 2)
@@ -73,14 +77,15 @@ def play_ttt():
             (cpu_row, cpu_column)
             for cpu_row in range(3)
             for cpu_column in range(3)
-            if TTT_grid[cpu_row][cpu_column] == 0
+            if TTT_grid[cpu_row][cpu_column] == "□"
         ]
         cpu_row, cpu_column = random.choice(empty_squares)
-        TTT_grid[cpu_row - 1][cpu_column - 1    ] = "O"
+        TTT_grid[cpu_row][cpu_column] = "O"
         moves_made += 1
-        print(f"CPU chose row {cpu_row}, column {cpu_column}.")
+        print(f"CPU chose row {cpu_row + 1}, column {cpu_column + 1}.")
 
         if check_winner("O"):
+            print("================================================================")
             print_grid()
             print("The CPU wins!")
             save_score("tic_tac_toe", player_name, 0)

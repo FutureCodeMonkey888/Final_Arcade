@@ -1,6 +1,6 @@
 import random
+import getpass
 from scores import save_score
-import Main_Arcade
 
 def decide_winner(player_one, player_two):
     """This function returns the winning player in rock paper scissors"""
@@ -23,64 +23,67 @@ def decide_winner(player_one, player_two):
 
 def play_rps():
     """Read both players' choices and display the result."""
-    p1name = (input("Player 1 name: ").strip(),0)
-    p2name = (input("Player 2 name: ").strip(),0)
-    print("Enter your input, first to three wins, wins!")
-    player_one = input("Player 1 choice: ")
-    player_two = input("Player 2 choice: ")
-    result = decide_winner(player_one, player_two)
-    if result == player_one:
-        pump_score(p1name,1)
-        p1name[1] += 1
-    elif result == player_two:
-        pump_score(p2name,1)
-        p2name[1] += 1
-    if p1name[1] > 3:
-        print(f"The winner is {p1name[0]}!")
-    elif p2name[1] > 3:
-        print(f"The winner is the {p1name[0]}!")
-    else:
-        print(f"Result: {result}, Another round {p1name[0]}! , {p2name[0]}")
+    p1name = [input("Player 1 name: ").strip(), 0]
+    p2name = [input("Player 2 name: ").strip(), 0]
+    print("Enter rock, paper or scissors, first to three wins, wins!")
+    while p1name[1] < 3 and p2name[1] < 3:
+        player_one = getpass.getpass("Player 1 choice: ") #hide input
+        player_two = input("Player 2 choice: ") 
+        result = decide_winner(player_one, player_two)
+        if result == player_one.lower():
+            save_score("rock_paper_scissors", p1name[0], 1)
+            p1name[1] += 1
+        elif result == player_two.lower():
+            save_score("rock_paper_scissors", p2name[0], 1)
+            p2name[1] += 1
+        if p1name[1] >= 3:
+            print("================================================================")
+            print(f"The winner is {p1name[0]}!")
+        elif p2name[1] >= 3:
+            print("================================================================")
+            print(f"The winner is {p2name[0]}!")
+        else:
+            print("================================================================")
+            print(f"Result: {result}, Another round {p1name[0]}! , {p2name[0]}")
 
 def play_rps_CPU():
     """Read player 1's choice and generate a random choice for player 2 (CPU)."""
-    p1name = (input("Player 1 name: ").strip(),0)
-    p2name = ("CPU",0)
-    print("Enter your input, first to three wins, wins!")
-    player_one = input("Player 1 choice: ")
-    player_two = random.choice(['rock', 'paper', 'scissors'])
-    print(f"CPU choice: {player_two}")
-    result = decide_winner(player_one, player_two)
-    if result == player_one:
-        pump_score(p1name,1)
-        p1name[1] += 1
-    elif result == player_two:
-        p2name[1] += 1
-    if p1name[1] > 3:
-        print(f"The winner is {p1name[0]}!")
-    elif p2name[1] > 3:
-        print(f"The winner is the {p1name[0]}!")
-    else:
-        print(f"Result: {result}, Another round {p1name[0]}!")
-
-def pump_score(player, points):
-    """this function is used to increment the score of the player who wins"""
-    save_score("rock_paper_scissors", player, points)
+    p1name = [input("Player 1 name: ").strip(), 0]
+    p2name = ["CPU", 0]
+    print("Enter rock, paper or scissors, first to three wins, wins!")
+    while p1name[1] < 3 and p2name[1] < 3:
+        player_one = input("Player 1 choice: ")
+        player_two = random.choice(['rock', 'paper', 'scissors'])
+        print(f"CPU choice: {player_two}")
+        result = decide_winner(player_one, player_two)
+        if result == player_one.lower():
+            save_score("rock_paper_scissors", p1name[0], 1)
+            p1name[1] += 1
+        elif result == player_two:
+            save_score("rock_paper_scissors", p2name[0], 1)
+            p2name[1] += 1
+        if p1name[1] >= 3:
+            print("================================================================")
+            print(f"The winner is {p1name[0]}!")
+        elif p2name[1] >= 3:
+            print("================================================================")
+            print(f"The winner is {p2name[0]}!")
+        else:
+            print("================================================================")
+            print(f"Result: {result}, Another round {p1name[0]}!")
 
 def RPS():
-    while True:
-        print("Welcome to Rock Paper Scissors!")
-        print("1. Play against another player")
-        print("2. Play against the CPU")
-        print("3. return to the main arcade menu")
-        choice = input("Enter your choice: ")
+    print("Welcome to Rock Paper Scissors!")
+    print("1. Play against another player")
+    print("2. Play against the CPU")
+    print("3. return to the main arcade menu")
+    choice = input("Enter your choice: ")
 
-        if choice == "1":
-            play_rps()
-        elif choice == "2":
-            play_rps_CPU()
-        elif choice == "3":
-            print("Returning to the main arcade menu!")
-            Main_Arcade.arcade()
-        else:
-            print("Invalid choice. Please try again.")
+    if choice == "1":
+        play_rps()
+    elif choice == "2":
+        play_rps_CPU()
+    elif choice == "3":
+        print("Returning to the main arcade menu!")
+    else:
+        print("Invalid choice. Please try again.")
