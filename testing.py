@@ -3,17 +3,17 @@ import contextlib
 import io
 
 import Hangman
-import rps
+import RPS
 import scores
 import Tic_tac_toe
 
 
 def test_decide_winner():
     """Check wins, draws, and invalid choices in Rock-Paper-Scissors."""
-    assert rps.decide_winner("rock", "scissors") == "rock"
-    assert rps.decide_winner("rock", "paper") == "paper"
-    assert rps.decide_winner("rock", "rock") == "no one"
-    assert (rps.decide_winner("lizard", "rock") == "please enter rock, paper or scissors")
+    assert RPS.decide_winner("rock", "scissors") == "rock"
+    assert RPS.decide_winner("rock", "paper") == "paper"
+    assert RPS.decide_winner("rock", "rock") == "no one"
+    assert (RPS.decide_winner("lizard", "rock") == "please enter rock, paper or scissors")
 
 
 def test_check_winner_detects_a_win():
@@ -100,9 +100,9 @@ def test_rps_displays_both_players_scores_after_match(
     monkeypatch.setattr(scores, "SCORES_FILE", tmp_path / "scores.json")
     inputs = iter(["player one", "player two", "scissors", "scissors", "scissors"])
     monkeypatch.setattr(builtins, "input", lambda prompt="": next(inputs))
-    monkeypatch.setattr(rps.getpass, "getpass", lambda prompt="": "rock")
+    monkeypatch.setattr(RPS.getpass, "getpass", lambda prompt="": "rock")
 
-    rps.play_rps()
+    RPS.play_rps()
 
     output = capsys.readouterr().out
     assert "player one, your total score in rock paper scissors: 3 points." in output
