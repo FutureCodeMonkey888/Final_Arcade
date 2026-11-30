@@ -5,7 +5,7 @@ import Tic_tac_toe
 import Hangman
 
 def arcade():
-    """run the arcade menu."""
+    """display the game menu until the player chooses to exit."""
     while True:
         print("===============================================================")
         print("Welcome to the Arcade! Names are case sensitive, so be careful. Enter a number to choose a game.")

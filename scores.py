@@ -5,7 +5,7 @@ SCORES_FILE = Path(__file__).with_name("scores.json")
 
 
 def save_score(game, player, points=1):
-    """add points to a player's score."""
+    """add points to a player's existing or new score record."""
     try:
         with SCORES_FILE.open("r", encoding="utf-8") as file:
             scores = json.load(file)
