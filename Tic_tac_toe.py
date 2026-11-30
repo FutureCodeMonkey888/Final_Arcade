@@ -4,12 +4,12 @@ from scores import save_score
 TTT_grid = [[0, 0, 0], [0, 0, 0], [0, 0, 0]] #3x3 grid used to represent the TTT board 
 
 def print_grid():
-    """Print the current Tic-Tac-Toe board."""
+    """print the current board."""
     for row in TTT_grid:
         print(" ".join(str(cell) for cell in row))
 
 def check_winner(symbol):
-    """Return True if symbol has won the game."""
+    """check whether a symbol has won."""
     for row in TTT_grid:
         if all(cell == symbol for cell in row):
             return True
@@ -28,7 +28,7 @@ def check_winner(symbol):
 
 
 def play_ttt():
-    """Play one Tic-Tac-Toe session against a random-moving CPU."""
+    """play tic-tac-toe against the cpu."""
 
     global TTT_grid
     TTT_grid = [["□", "□", "□"], ["□", "□", "□"], ["□", "□", "□"]] #3x3 grid used to represent the TTT board
