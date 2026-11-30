@@ -3,7 +3,7 @@ import getpass
 from scores import save_score
 
 def decide_winner(player_one, player_two):
-    """This function returns the winning player in rock paper scissors"""
+    """return the winning choice or validation message."""
     # converts both players' choices to lowercase to make the comparison case-insensitive
     # if an input is invalid, it returns an error message
     player_one = player_one.lower()
@@ -22,7 +22,7 @@ def decide_winner(player_one, player_two):
         return player_one
 
 def play_rps():
-    """Read both players' choices and display the result."""
+    """play a match between two players."""
     p1name = [input("Player 1 name: ").strip(), 0]
     p2name = [input("Player 2 name: ").strip(), 0]
     print("Enter rock, paper or scissors, first to three wins, wins!")
@@ -50,7 +50,7 @@ def play_rps():
             print(f"Result: {result} wins, Another round {p1name[0]}! , {p2name[0]}")
 
 def play_rps_CPU():
-    """Read player 1's choice and generate a random choice for player 2 (CPU)."""
+    """play a match against the cpu."""
     p1name = [input("Player 1 name: ").strip(), 0]
     p2name = ["CPU", 0]
     choices = ["rock", "paper", "scissors"]
@@ -82,6 +82,7 @@ def play_rps_CPU():
             print(f"Result: {result} wins, Another round {p1name[0]}! , {p2name[0]}")
 
 def RPS():
+    """show the rock-paper-scissors menu."""
     print("Welcome to Rock Paper Scissors!")
     print("1. Play against another player")
     print("2. Play against the CPU")

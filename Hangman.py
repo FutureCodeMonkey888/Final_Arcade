@@ -8,13 +8,13 @@ WORDS_FILE = Path(__file__).with_name("hangman_words.txt")
 
 
 def load_hanged_man():
-    """Return the hangman drawings as a list, ordered from 0 to 6 guesses."""
+    """load the hangman drawing stages."""
     text = ART_FILE.read_text(encoding="utf-8")
     return [stage.strip("\n") for stage in text.split("===TIMMY===")]
 
 
 def load_words():
-    """Load the Hangman words from the Python list literal."""
+    """load the hangman word list."""
     text = WORDS_FILE.read_text(encoding="utf-8")
     words = ast.literal_eval(text) #need to add this after bugfixing, without it n/ also known as newline characters appear in our code causing bugs
     if not isinstance(words, list):
@@ -22,7 +22,7 @@ def load_words():
     return words
 
 def hangman_setup():
-    """Prepare a random word and the player's game state."""
+    """prepare a hangman game."""
     words = load_words()
     word = random.choice(words).lower()
     timmy = load_hanged_man()
@@ -32,7 +32,7 @@ def hangman_setup():
 
 
 def hangman_game():
-    """Play a game of Hangman."""
+    """run a hangman game."""
     p1name, word, timmy, dashes = hangman_setup() # get values from previous function
     print(f"Hello {p1name}, I'm timmy the hanged man. You have 6 guesses.")
     print(timmy[0])
