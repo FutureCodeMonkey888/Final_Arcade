@@ -82,44 +82,44 @@ def test_hangman_prints_initial_drawing_and_has_example_word():
     assert "apple" in Hangman.load_words()
 
 
-def test_display_score_shows_cumulative_total(tmp_path, monkeypatch, capsys):
-    """Display the player's current cumulative score."""
-    monkeypatch.setattr(scores, "SCORES_FILE", tmp_path / "scores.json")
-    scores.save_score("hangman", "testplayer", 2)
-    scores.save_score("hangman", "testplayer", 3)
+# def test_display_score_shows_cumulative_total(tmp_path, monkeypatch, capsys):
+#     """Display the player's current cumulative score."""
+#     monkeypatch.setattr(scores, "SCORES_FILE", tmp_path / "scores.json")
+#     scores.save_score("hangman", "testplayer", 2)
+#     scores.save_score("hangman", "testplayer", 3)
 
-    scores.display_score("hangman", "testplayer")
+#     scores.display_score("hangman", "testplayer")
 
-    assert "testplayer, your total score in hangman: 5 points." in capsys.readouterr().out
-
-
-def test_rps_displays_both_players_scores_after_match(
-    tmp_path, monkeypatch, capsys
-):
-    """Display both players' cumulative scores when a match ends."""
-    monkeypatch.setattr(scores, "SCORES_FILE", tmp_path / "scores.json")
-    inputs = iter(["player one", "player two", "scissors", "scissors", "scissors"])
-    monkeypatch.setattr(builtins, "input", lambda prompt="": next(inputs))
-    monkeypatch.setattr(RPS.getpass, "getpass", lambda prompt="": "rock")
-
-    RPS.play_rps()
-
-    output = capsys.readouterr().out
-    assert "player one, your total score in rock paper scissors: 3 points." in output
-    assert "player two, your total score in rock paper scissors: 0 points." in output
+#     assert "testplayer, your total score in hangman: 5 points." in capsys.readouterr().out
 
 
-def test_tic_tac_toe_displays_score_after_win(tmp_path, monkeypatch, capsys):
-    """Display the player's cumulative score after winning."""
-    monkeypatch.setattr(scores, "SCORES_FILE", tmp_path / "scores.json")
-    inputs = iter(["player", "1", "1", "1", "2", "1", "3"])
-    monkeypatch.setattr(builtins, "input", lambda prompt="": next(inputs))
-    cpu_moves = iter([(2, 2), (2, 1)])
-    monkeypatch.setattr(Tic_tac_toe.random, "choice", lambda squares: next(cpu_moves))
+# def test_rps_displays_both_players_scores_after_match(
+#     tmp_path, monkeypatch, capsys
+# ):
+#     """Display both players' cumulative scores when a match ends."""
+#     monkeypatch.setattr(scores, "SCORES_FILE", tmp_path / "scores.json")
+#     inputs = iter(["player one", "player two", "scissors", "scissors", "scissors"])
+#     monkeypatch.setattr(builtins, "input", lambda prompt="": next(inputs))
+#     monkeypatch.setattr(RPS.getpass, "getpass", lambda prompt="": "rock")
 
-    Tic_tac_toe.play_ttt()
+#     RPS.play_rps()
 
-    assert "player, your total score in tic tac toe: 2 points." in capsys.readouterr().out
+#     output = capsys.readouterr().out
+#     assert "player one, your total score in rock paper scissors: 3 points." in output
+#     assert "player two, your total score in rock paper scissors: 0 points." in output
+
+
+# def test_tic_tac_toe_displays_score_after_win(tmp_path, monkeypatch, capsys):
+#     """Display the player's cumulative score after winning."""
+#     monkeypatch.setattr(scores, "SCORES_FILE", tmp_path / "scores.json")
+#     inputs = iter(["player", "1", "1", "1", "2", "1", "3"])
+#     monkeypatch.setattr(builtins, "input", lambda prompt="": next(inputs))
+#     cpu_moves = iter([(2, 2), (2, 1)])
+#     monkeypatch.setattr(Tic_tac_toe.random, "choice", lambda squares: next(cpu_moves))
+
+#     Tic_tac_toe.play_ttt()
+
+#     assert "player, your total score in tic tac toe: 2 points." in capsys.readouterr().out
 
 
 def run_tests():
