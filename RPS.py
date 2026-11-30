@@ -11,7 +11,7 @@ def decide_winner(player_one, player_two):
     if player_one not in ['paper','scissors','rock'] or player_two not in ['paper','scissors','rock']:
         return 'please enter rock, paper or scissors'
     elif player_one == player_two:
-        return 'draw game'
+        return 'no one'
     elif player_one == 'scissors' and player_two == 'rock':
         return player_two
     elif player_one == 'rock' and player_two == 'paper':
@@ -42,25 +42,31 @@ def play_rps():
         elif p2name[1] >= 3:
             print("================================================================")
             print(f"The winner is {p2name[0]}!")
+        elif result == 'please enter rock, paper or scissors':
+            print("================================================================")
+            print(result)
         else:
             print("================================================================")
-            print(f"Result: {result}, Another round {p1name[0]}! , {p2name[0]}")
+            print(f"Result: {result} wins, Another round {p1name[0]}! , {p2name[0]}")
 
 def play_rps_CPU():
     """Read player 1's choice and generate a random choice for player 2 (CPU)."""
     p1name = [input("Player 1 name: ").strip(), 0]
     p2name = ["CPU", 0]
+    choices = ["rock", "paper", "scissors"]
+    previous_cpu_choice = None
     print("Enter rock, paper or scissors, first to three wins, wins!")
     while p1name[1] < 3 and p2name[1] < 3:
         player_one = input("Player 1 choice: ")
-        player_two = random.choice(['rock', 'paper', 'scissors'])
+        available_choices = [choice for choice in choices if choice != previous_cpu_choice]
+        player_two = random.choice(available_choices)
+        previous_cpu_choice = player_two
         print(f"CPU choice: {player_two}")
         result = decide_winner(player_one, player_two)
         if result == player_one.lower():
             save_score("rock_paper_scissors", p1name[0], 1)
             p1name[1] += 1
         elif result == player_two:
-            save_score("rock_paper_scissors", p2name[0], 1)
             p2name[1] += 1
         if p1name[1] >= 3:
             print("================================================================")
@@ -68,9 +74,12 @@ def play_rps_CPU():
         elif p2name[1] >= 3:
             print("================================================================")
             print(f"The winner is {p2name[0]}!")
+        elif result == 'please enter rock, paper or scissors':
+            print("================================================================")
+            print(result)
         else:
             print("================================================================")
-            print(f"Result: {result}, Another round {p1name[0]}!")
+            print(f"Result: {result} wins, Another round {p1name[0]}! , {p2name[0]}")
 
 def RPS():
     print("Welcome to Rock Paper Scissors!")

@@ -1,6 +1,5 @@
 import random
 from scores import save_score
-import Main_Arcade
 
 TTT_grid = [[0, 0, 0], [0, 0, 0], [0, 0, 0]] #3x3 grid used to represent the TTT board 
 
@@ -40,6 +39,7 @@ def play_ttt():
     moves_made = 0
 
     while moves_made < 9:
+        print("================================================================")
         print_grid()
 
         while True:

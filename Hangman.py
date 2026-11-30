@@ -1,7 +1,6 @@
 import ast
 from pathlib import Path
 import random
-import Main_Arcade
 from scores import save_score
 
 ART_FILE = Path(__file__).with_name("hangedman.txt")
@@ -46,12 +45,14 @@ def hangman_game():
         if len(guess) != 1 or not guess.isalpha(): #isalpha is used to check if the input is a letter
             print("Please enter one letter.")
             continue
+        if guess in guessed_letters:
+            print("You already guessed that letter.")
+            continue
         guessed_letters.add(guess)
         if guess in word:
             for index, letter in enumerate(word):
                 if letter == guess:
                     dashes[index] = guess
-            save_score("hangman", p1name, 6 - wrong_guesses) #score is based on how many guesses are left
             print(f"Good guess! {guess} is in the word.")
         else:
             wrong_guesses += 1
@@ -66,5 +67,6 @@ def hangman_game():
     else:
         print(f"R.I.P timmy, {p1name}. The word was {word}.")
 
-    
+    remaining_guesses = 6 - wrong_guesses
+    save_score("hangman", p1name, remaining_guesses)
 
