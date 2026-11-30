@@ -3,37 +3,38 @@ import contextlib
 import io
 
 import Hangman
-import RPS
+import rps
 import Tic_tac_toe
 
 
 def test_decide_winner():
     """Check wins, draws, and invalid choices in Rock-Paper-Scissors."""
-    assert RPS.decide_winner("rock", "scissors") == "rock"
-    assert RPS.decide_winner("rock", "paper") == "paper"
-    assert RPS.decide_winner("rock", "rock") == "no one"
-    assert (RPS.decide_winner("lizard", "rock") == "please enter rock, paper or scissors")
-
-
-def check_winner_on_board(board):
-    original_grid = Tic_tac_toe.TTT_grid
-    try:
-        Tic_tac_toe.TTT_grid = board
-        return Tic_tac_toe.check_winner("X")
-    finally:
-        Tic_tac_toe.TTT_grid = original_grid
+    assert rps.decide_winner("rock", "scissors") == "rock"
+    assert rps.decide_winner("rock", "paper") == "paper"
+    assert rps.decide_winner("rock", "rock") == "no one"
+    assert (rps.decide_winner("lizard", "rock") == "please enter rock, paper or scissors")
 
 
 def test_check_winner_detects_a_win():
     """Check that a complete row is detected as a win."""
     board = [["X", "X", "X"], ["O", " ", "O"], [" ", "O", " "]]
-    assert check_winner_on_board(board) is True
+    assert Tic_tac_toe.check_winner(board, "X") is True
 
 
 def test_check_winner_returns_false_without_a_winner():
     """Check that a board without a winning line is not a win."""
     board = [["X", "O", "X"], ["X", "O", "O"], ["O", "X", "X"]]
-    assert check_winner_on_board(board) is False
+    assert Tic_tac_toe.check_winner(board, "X") is False
+
+
+def test_check_winner_detects_columns_and_diagonals():
+    """Check that column and both diagonal wins are detected."""
+    boards = [
+        [["X", "O", "O"], ["X", "O", " "], ["X", " ", "O"]],
+        [["X", "O", "O"], ["O", "X", " "], [" ", "O", "X"]],
+        [["O", "O", "X"], ["O", "X", " "], ["X", " ", "O"]],
+    ]
+    assert all(Tic_tac_toe.check_winner(board, "X") for board in boards)
 
 
 def test_hangman_prints_initial_drawing_and_has_example_word():
@@ -78,6 +79,7 @@ def run_tests():
     test_decide_winner()
     test_check_winner_detects_a_win()
     test_check_winner_returns_false_without_a_winner()
+    test_check_winner_detects_columns_and_diagonals()
     test_hangman_prints_initial_drawing_and_has_example_word()
     print("All game tests passed.")
 

@@ -1,5 +1,5 @@
 import json
-import RPS
+import rps
 import scores
 import Tic_tac_toe
 import Hangman
@@ -17,7 +17,7 @@ def arcade():
         choice = input("Enter your choice: ")
 
         if choice == "1":
-            RPS.RPS()
+            rps.RPS()
         elif choice == "2":
             Tic_tac_toe.play_ttt()
         elif choice == "3":

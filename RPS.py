@@ -2,13 +2,16 @@ import random
 import getpass
 from scores import save_score
 
+CHOICES = ("paper", "scissors", "rock")
+
+
 def decide_winner(player_one, player_two):
     """return the winner, a draw result, or an invalid-choice message."""
     # converts both players' choices to lowercase to make the comparison case-insensitive
     # if an input is invalid, it returns an error message
     player_one = player_one.lower()
     player_two = player_two.lower()
-    if player_one not in ['paper','scissors','rock'] or player_two not in ['paper','scissors','rock']:
+    if player_one not in CHOICES or player_two not in CHOICES:
         return 'please enter rock, paper or scissors'
     elif player_one == player_two:
         return 'no one'
@@ -53,12 +56,13 @@ def play_rps_CPU():
     """run a match against the cpu, avoiding consecutive repeated choices."""
     p1name = [input("Player 1 name: ").strip(), 0]
     p2name = ["CPU", 0]
-    choices = ["rock", "paper", "scissors"]
     previous_cpu_choice = None
     print("Enter rock, paper or scissors, first to three wins, wins!")
     while p1name[1] < 3 and p2name[1] < 3:
         player_one = input("Player 1 choice: ")
-        available_choices = [choice for choice in choices if choice != previous_cpu_choice]
+        available_choices = [
+            choice for choice in CHOICES if choice != previous_cpu_choice
+        ]
         player_two = random.choice(available_choices)
         previous_cpu_choice = player_two
         print(f"CPU choice: {player_two}")

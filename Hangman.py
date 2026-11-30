@@ -5,6 +5,7 @@ from scores import save_score
 
 ART_FILE = Path(__file__).with_name("hangedman.txt")
 WORDS_FILE = Path(__file__).with_name("hangman_words.txt")
+MAX_GUESSES = 6
 
 
 def load_hanged_man():
@@ -34,12 +35,12 @@ def hangman_setup():
 def hangman_game():
     """run hangman and score the guesses left when the game ends."""
     p1name, word, timmy, dashes = hangman_setup() # get values from previous function
-    print(f"Hello {p1name}, I'm timmy the hanged man. You have 6 guesses.")
+    print(f"Hello {p1name}, I'm timmy the hanged man. You have {MAX_GUESSES} guesses.")
     print(timmy[0])
     wrong_guesses = 0
     guessed_letters = set() #set to get guesses unique 
 
-    while wrong_guesses < 6 and "_" in dashes:
+    while wrong_guesses < MAX_GUESSES and "_" in dashes:
         print(" ".join(dashes))
         guess = input("Guess a letter: ").strip().lower()
         if len(guess) != 1 or not guess.isalpha(): #isalpha is used to check if the input is a letter
@@ -67,6 +68,6 @@ def hangman_game():
     else:
         print(f"R.I.P timmy, {p1name}. The word was {word}.")
 
-    remaining_guesses = 6 - wrong_guesses
+    remaining_guesses = MAX_GUESSES - wrong_guesses
     save_score("hangman", p1name, remaining_guesses)
 
