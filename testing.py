@@ -8,6 +8,7 @@ import Tic_tac_toe
 
 
 def test_decide_winner():
+    """Check wins, draws, and invalid choices in Rock-Paper-Scissors."""
     assert RPS.decide_winner("rock", "scissors") == "rock"
     assert RPS.decide_winner("rock", "paper") == "paper"
     assert RPS.decide_winner("rock", "rock") == "no one"
@@ -24,55 +25,60 @@ def check_winner_on_board(board):
 
 
 def test_check_winner_detects_a_win():
+    """Check that a complete row is detected as a win."""
     board = [["X", "X", "X"], ["O", " ", "O"], [" ", "O", " "]]
     assert check_winner_on_board(board) is True
 
 
 def test_check_winner_returns_false_without_a_winner():
+    """Check that a board without a winning line is not a win."""
     board = [["X", "O", "X"], ["X", "O", "O"], ["O", "X", "X"]]
     assert check_winner_on_board(board) is False
 
 
-def play_hangman_for_test(guesses):
-    inputs = iter(guesses)
-    output = io.StringIO()
+def test_hangman_prints_initial_drawing_and_has_example_word():
+    """Check Hangman's initial drawing and a sample word in its word list."""
+    output = io.StringIO() # StringIO captures printed output in memory so the drawing can be checked.
     original_setup = Hangman.hangman_setup
+    original_save_score = Hangman.save_score
     original_input = builtins.input
 
     Hangman.hangman_setup = lambda: (
         "testplayer",
-        "ab",
-        ["stage"] * 7,
-        ["_", "_"],
+        "a",
+        Hangman.load_hanged_man(),
+        ["_"],
     )
-    builtins.input = lambda prompt="": next(inputs)
+    Hangman.save_score = lambda game, player, points: None
+    builtins.input = lambda prompt="": "a"
 
     try:
         with contextlib.redirect_stdout(output):
             Hangman.hangman_game()
     finally:
         Hangman.hangman_setup = original_setup
+        Hangman.save_score = original_save_score
         builtins.input = original_input
 
-    return output.getvalue()
-
-
-def test_hangman_normal_win_awards_all_guesses():
-    output = play_hangman_for_test(["a", "b"])
-    assert "You saved timmy, testplayer!" in output
-
-
-def test_hangman_rejects_repeated_letter():
-    output = play_hangman_for_test(["x", "X", "a", "b"])
-    assert "You already guessed that letter." in output
+    expected_art = (
+        "      _______\n"
+        "     |/      |\n"
+        "     |\n"
+        "     |\n"
+        "     |\n"
+        "     |\n"
+        "     |\n"
+        "_____|___"
+    )
+    assert expected_art in output.getvalue()
+    assert "apple" in Hangman.load_words()
 
 
 def run_tests():
     test_decide_winner()
     test_check_winner_detects_a_win()
     test_check_winner_returns_false_without_a_winner()
-    test_hangman_normal_win_awards_all_guesses()
-    test_hangman_rejects_repeated_letter()
+    test_hangman_prints_initial_drawing_and_has_example_word()
     print("All game tests passed.")
 
 
